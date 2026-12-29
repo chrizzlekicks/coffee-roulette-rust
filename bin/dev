@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -eu
+
+cd "$(dirname "$0")/.."
+
+# Vite's proxy and the browser origin are fixed to these local addresses.
+export DATABASE_URL=${DATABASE_URL:-postgres://postgres:postgres@127.0.0.1:5432/coffee_roulette}
+export APP_ENV=development
+export BIND_ADDR=127.0.0.1:3001
+export APP_ORIGIN=http://localhost:3000
+if [[ ! ${COOKIE_SECRET+x} ]]; then
+  COOKIE_SECRET=$(openssl rand -base64 64 | tr -d "\n")
+fi
+export COOKIE_SECRET
+
+pids=()
+cleanup() {
+  trap - EXIT INT TERM
+  for pid in "${pids[@]}"; do kill -TERM -- "-$pid" 2>/dev/null || true; done
+  for pid in "${pids[@]}"; do wait "$pid" 2>/dev/null || true; done
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+setsid cargo run -- serve &
+pids+=("$!")
+setsid npm run dev &
+pids+=("$!")
+wait -n "${pids[@]}"

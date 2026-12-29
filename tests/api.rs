@@ -10,7 +10,7 @@ use std::{env, path::PathBuf};
 use tower::ServiceExt;
 use uuid::Uuid;
 
-const ORIGIN: &str = "http://localhost:5173";
+const ORIGIN: &str = "http://localhost:3000";
 const PASSWORD: &str = "ValidPassword123!";
 
 async fn setup() -> (PgPool, axum::Router) {

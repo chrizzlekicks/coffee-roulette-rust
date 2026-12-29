@@ -7,4 +7,4 @@ docker compose up -d db
 until docker compose exec -T db pg_isready -U postgres -d coffee_roulette >/dev/null 2>&1; do
   sleep 1
 done
-printf '%s\n' 'PostgreSQL is ready. Run: cargo run -- serve'
+printf '%s\n' 'PostgreSQL is ready. Run: bin/dev'

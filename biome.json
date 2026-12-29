@@ -9,6 +9,9 @@
     "ignoreUnknown": false,
     "ignore": [
       ".claude/**",
+      "dist/**",
+      "node_modules/**",
+      "target/**",
       "config/vite.json",
       "public/vite-dev/**",
       "public/vite-test/**",

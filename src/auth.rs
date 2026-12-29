@@ -85,6 +85,9 @@ mod tests {
 
         assert!(has_origin(&headers, "https://coffee.example"));
         assert!(!has_origin(&headers, "https://evil.example"));
+        headers.insert("origin", HeaderValue::from_static("http://localhost:3000"));
+        assert!(has_origin(&headers, "http://localhost:3000"));
+        assert!(!has_origin(&headers, "http://127.0.0.1:3000"));
         headers.clear();
         assert!(!has_origin(&headers, "https://coffee.example"));
     }
